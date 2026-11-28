@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>용담 동네 가이드 | 용용이와 함께하는 제주 용담 여행</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+  <!-- 공통 내비게이션 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+          🐉
+        </span>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-slate-800">용담 가이드</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">with 용용이</span>
+        </div>
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <nav class="hidden md:flex items-center gap-2">
+        <a href="index.html" class="px-4 py-2 rounded-full text-sm font-semibold bg-slate-800 text-white shadow-sm">홈</a>
+        <a href="places.html" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-colors">명소</a>
+        <a href="food.html" class="px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-colors">맛집</a>
+      </nav>
+
+      <!-- 모바일 메뉴 버튼 -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="메뉴 열기">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-white">홈</a>
+      <a href="places.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-sky-600">명소</a>
+      <a href="food.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-sky-600">맛집</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 히어로 섹션: 용용이 + 말풍선 -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-slate-50 pt-12 pb-16 sm:pt-16 sm:pb-20 basalt-dots">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="fade-in-up flex flex-col md:flex-row items-center gap-8 md:gap-10">
+          
+          <!-- 귀여운 오리지널 용 캐릭터 '용용이' SVG -->
+          <div class="shrink-0 flex flex-col items-center">
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-sky-100 to-cyan-50 border-4 border-white shadow-lg flex items-center justify-center animate-float">
+              <svg viewBox="0 0 200 200" class="w-40 h-40 sm:w-48 sm:h-48" aria-label="용담 마스코트 용용이">
+                <!-- 작은 날개 -->
+                <path d="M48 115 C28 100, 26 128, 46 132 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M152 115 C172 100, 174 128, 154 132 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 둥근 몸통 -->
+                <ellipse cx="100" cy="136" rx="44" ry="38" fill="#0EA5E9" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- 배 (밝은 크림/하늘) -->
+                <ellipse cx="100" cy="142" rx="27" ry="25" fill="#E0F2FE"/>
+                <!-- 뿔 -->
+                <path d="M75 62 C68 42, 82 40, 86 56" fill="#FDE047" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M125 62 C132 42, 118 40, 114 56" fill="#FDE047" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                <!-- 둥근 머리 -->
+                <circle cx="100" cy="90" r="42" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- 볼터치 -->
+                <ellipse cx="73" cy="97" rx="7" ry="4.5" fill="#FDA4AF" opacity="0.85"/>
+                <ellipse cx="127" cy="97" rx="7" ry="4.5" fill="#FDA4AF" opacity="0.85"/>
+                <!-- 눈 -->
+                <circle cx="82" cy="84" r="5.5" fill="#1E293B"/>
+                <circle cx="80.5" cy="82" r="2" fill="#FFFFFF"/>
+                <circle cx="118" cy="84" r="5.5" fill="#1E293B"/>
+                <circle cx="116.5" cy="82" r="2" fill="#FFFFFF"/>
+                <!-- 다정한 미소 -->
+                <path d="M90 98 Q100 107 110 98" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                <!-- 둥근 팔 -->
+                <ellipse cx="64" cy="134" rx="10" ry="7" transform="rotate(-25 64 134)" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+                <ellipse cx="136" cy="134" rx="10" ry="7" transform="rotate(25 136 134)" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+                <!-- 꼬리 -->
+                <path d="M140 154 Q165 150 162 134" fill="none" stroke="#0EA5E9" stroke-width="10" stroke-linecap="round"/>
+                <path d="M140 154 Q165 150 162 134" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mt-3 px-3.5 py-1 rounded-full bg-slate-800 text-white text-xs font-semibold tracking-wide shadow-sm">
+              용담 안내자 · 용용이
+            </span>
+          </div>
+
+          <!-- 말풍선 설명 -->
+          <div class="speech-bubble flex-1 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-100">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold mb-3">
+              <span>✨</span> 처음 만나는 제주시 용담
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-snug mb-3">
+              안녕! 나는 용담을 지키는<br class="sm:hidden" /> 아기 용 <span class="text-sky-500">용용이</span>야.
+            </h1>
+            <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+              “제주에 도착하자마자 가장 먼저 만나는 바닷가 동네, <strong>용담</strong>에 온 걸 환영해!
+              검은 현무암 바위와 푸른 바다가 반겨주는 이곳은 공항과 항구가 가까워서 여행의 설렘이 시작되는 곳이야.
+              내가 천천히, 다정하게 용담의 이야기와 명소, 맛있는 집까지 안내해 줄게!”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제주의 관문 섹션 -->
+    <section class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="fade-in-up bg-slate-800 text-white rounded-3xl p-7 sm:p-10 shadow-lg relative overflow-hidden">
+          <div class="relative z-10 grid md:grid-cols-3 gap-6 items-center">
+            <div class="md:col-span-2 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold">
+                GATEWAY OF JEJU
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold">공항과 항구에서 가장 가까운 ‘제주의 관문’</h2>
+              <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                용담동은 제주국제공항과 제주항 사이에 자리한 제주시 대표 해안 동네입니다.
+                비행기에서 내리자마자 차로 5~10분이면 푸른 바다와 검은 현무암 해안을 마주할 수 있어,
+                제주 여행의 첫 번째 혹은 마지막 코스로 부담 없이 들르기 좋습니다.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                <div class="text-2xl mb-1">✈️</div>
+                <div class="text-xs text-slate-300">제주국제공항</div>
+                <div class="font-bold text-sky-300 mt-0.5">차량 5~10분</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                <div class="text-2xl mb-1">⛴️</div>
+                <div class="text-xs text-slate-300">제주항</div>
+                <div class="font-bold text-sky-300 mt-0.5">차량 10분 내외</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 시간순 이야기 (타임라인) -->
+    <section class="py-10 sm:py-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="fade-in-up text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">HISTORY &amp; STORY</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-1">구제주 관문에서 바다 관광지까지</h2>
+          <p class="text-slate-500 mt-2 text-sm sm:text-base">
+            용용이가 들려주는 용담의 시간 여행 이야기
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- 과거 -->
+          <div class="fade-in-up bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 font-bold flex items-center justify-center mb-4">
+              01
+            </div>
+            <span class="text-xs font-semibold text-slate-400">옛날의 용담</span>
+            <h3 class="text-lg font-bold text-slate-800 mt-1 mb-2">구제주의 서쪽 관문 &amp; 포구</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              예로부터 용담은 제주성 서쪽을 지키는 관문이자, 한천과 바다가 만나는 포구 마을이었습니다.
+              선비들이 용연 계곡에서 뱃놀이를 즐기며 시를 읊던 풍류의 공간이기도 했죠.
+            </p>
+          </div>
+
+          <!-- 변화 -->
+          <div class="fade-in-up bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 font-bold flex items-center justify-center mb-4">
+              02
+            </div>
+            <span class="text-xs font-semibold text-sky-500">성장의 시간</span>
+            <h3 class="text-lg font-bold text-slate-800 mt-1 mb-2">하늘길과 바닷길이 열리다</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              인근에 제주국제공항이 자리 잡고 해안도로가 정비되면서, 용담은 제주를 찾는 모든 이들이
+              가장 먼저 스쳐 지나가고 머무는 활기찬 관문 동네로 자리매김했습니다.
+            </p>
+          </div>
+
+          <!-- 현재 -->
+          <div class="fade-in-up bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-sky-500 text-white font-bold flex items-center justify-center mb-4">
+              03
+            </div>
+            <span class="text-xs font-semibold text-sky-600">오늘날의 용담</span>
+            <h3 class="text-lg font-bold text-slate-800 mt-1 mb-2">산책과 노을이 있는 바다 관광지</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              지금은 용두암과 용연구름다리, 용담 해안도로, 도두봉을 잇는 산책길과 바다 뷰 카페,
+              오랜 맛집들이 어우러져 도심 속에서 가장 가깝게 제주 바다를 즐기는 명소가 되었습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 명소 · 맛집 이동 카드 -->
+    <section class="py-10 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="fade-in-up mb-8 flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-800">어디부터 둘러볼까?</h2>
+            <p class="text-slate-500 text-sm mt-1">용용이가 고른 용담의 필수 코스와 맛집</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- 명소 이동 카드 -->
+          <a href="places.html" class="fade-in-up group block bg-gradient-to-br from-sky-500 to-blue-600 text-white rounded-3xl p-7 sm:p-8 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">
+                  PLACES · 4곳
+                </span>
+                <h3 class="text-2xl font-bold mb-2">용담 명소 둘러보기</h3>
+                <p class="text-sky-100 text-sm leading-relaxed">
+                  용두암, 용연다리, 용담 해안도로, 도두봉까지<br />
+                  바다와 현무암이 반기는 4가지 풍경을 만나보세요.
+                </p>
+              </div>
+              <span class="text-4xl group-hover:scale-110 transition-transform">🌊</span>
+            </div>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold bg-white text-sky-600 px-4 py-2 rounded-full">
+              명소 보러 가기 <span>→</span>
+            </div>
+          </a>
+
+          <!-- 맛집 이동 카드 -->
+          <a href="food.html" class="fade-in-up group block bg-white text-slate-800 rounded-3xl p-7 sm:p-8 shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-3">
+                  FOOD · 로컬 맛집
+                </span>
+                <h3 class="text-2xl font-bold mb-2">용담 맛집 찾아보기</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                  진한 고기국수의 자매국수, 칼칼한 고추짬뽕의 임성반점!<br />
+                  여행의 허기를 달래줄 동네 대표 맛집을 소개해요.
+                </p>
+              </div>
+              <span class="text-4xl group-hover:scale-110 transition-transform">🍜</span>
+            </div>
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold bg-slate-800 text-white px-4 py-2 rounded-full">
+              맛집 보러 가기 <span>→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 공통 푸터 -->
+  <footer class="bg-white border-t border-slate-200/80 py-8 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span>🐉</span>
+        <span class="font-semibold text-slate-700">제주시 용담 동네 가이드</span>
+        <span>·</span>
+        <span>용용이와 함께하는 첫 제주</span>
+      </div>
+      <div class="text-xs text-slate-400">
+        참고: 제주관광공사 비짓제주, 한국관광공사 대한민국 구석구석
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

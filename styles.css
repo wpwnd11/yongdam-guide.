@@ -1,0 +1,70 @@
+/* 공통 스타일 및 페이드인 애니메이션 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+  --basalt-dark: #252A32;
+  --basalt-charcoal: #374151;
+  --ocean-blue: #0EA5E9;
+  --ocean-deep: #0284C7;
+  --ocean-light: #E0F2FE;
+  --sand-bg: #F8FAFC;
+}
+
+html, body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  background-color: var(--sand-bg);
+  color: var(--basalt-dark);
+  overflow-x: hidden;
+}
+
+/* 부드러운 페이드인 애니메이션 */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 용용이 둥실둥실 애니메이션 */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+/* 말풍선 꼬리 */
+.speech-bubble {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 28px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 14px solid #ffffff;
+    filter: drop-shadow(-2px 1px 1px rgba(15, 23, 42, 0.04));
+  }
+}
+
+/* 현무암 패턴 느낌의 은은한 점선/도트 배경 */
+.basalt-dots {
+  background-image: radial-gradient(rgba(37, 42, 50, 0.07) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
